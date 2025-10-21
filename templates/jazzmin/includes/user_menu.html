@@ -1,0 +1,21 @@
+{% comment %}
+Override do menu de usuário do Jazzmin para evitar 'Could not reverse url from <email>'
+{% endcomment %}
+<li class="nav-item dropdown user-menu">
+    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <img src="{% static 'admin/img/user.png' %}" class="user-image img-circle elevation-2" alt="User Image">
+        <span class="d-none d-md-inline">{{ request.user }}</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+        <li class="user-header bg-primary">
+            <img src="{% static 'admin/img/user.png' %}" class="img-circle elevation-2" alt="User Image">
+            <p>
+                {{ request.user }}
+                <small>Membro ativo</small>
+            </p>
+        </li>
+        <li class="user-footer">
+            <a href="{% url 'admin:logout' %}" class="btn btn-default btn-flat float-end">Sair</a>
+        </li>
+    </ul>
+</li>
