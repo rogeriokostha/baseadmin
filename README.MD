@@ -1,118 +1,78 @@
-# 🧩 Django Boilerplate – Digitalizador Base
+<div align="center">
+  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=green" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+</div>
 
-Este boilerplate serve como **modelo pronto** para novos projetos Django com painel administrativo, dashboard, base geográfica completa e documentação de API.
+<div align="center">
+  <h1>🏢 BaseAdmin</h1>
+  <p><i>Arquitetura corporativa em Django para sistemas escaláveis, SaaS e APIs robustas.</i></p>
+</div>
+
+<br/>
+
+**BaseAdmin** é uma infraestrutura limpa, flexível e orientada a negócios para desenvolvimento em Django. Projetada com foco em segurança, integração com estrutura geográfica local e componentes essenciais para aplicações comerciais modernas.
 
 ---
 
-## 🚀 Criação de um novo projeto
+## 🔥 Por que o BaseAdmin?
 
-### **Passo 1 — Gerar o projeto a partir do boilerplate**
+Enquanto muitos boilerplates focam em ferramentas isoladas, o BaseAdmin traz a **integração arquitetural** necessária para aplicações do mundo real (como ERPs, CRMs e Portais de Gestão):
 
-Dentro da pasta onde deseja criar o projeto (ex: `C:\projetos\testefinal`):
+*   **Estrutura Geográfica Avançada:** Módulos de *locations* nativamente integrados, pensados para o escopo do Brasil (Estados, Cidades, CEPs).
+*   **Gestão de Configurações:** Um módulo centralizado (`configurations`) para gerenciar as definições de ambiente e parâmetros de negócio com facilidade.
+*   **Autenticação Customizada:** Custom User Model robusto (`accounts`), facilitando a extensão com novas regras de permissão.
+*   **Monitoramento e Logs Estruturados:** Arquitetura que permite uma fácil visualização de falhas.
+
+---
+
+## 🏗️ Como a Estrutura é Dividida
+
+A separação de responsabilidades foi projetada para lidar com a complexidade em sistemas comerciais:
+
+*   **`accounts/`**: Autenticação customizada, gerenciamento de perfil.
+*   **`locations/`**: Dados de localidades e endereços integrados aos usuários ou entidades do sistema.
+*   **`configurations/`**: Chave-valor e parâmetros globais.
+*   **`logs/`**: Estruturas de registro de atividades de auditoria e falhas.
+*   **`templates/` & `static/`**: Preparação pronta para injeção do front-end com os padrões do Django.
+*   **`scripts/`**: Automação de tarefas e deployments (`setup.sh`).
+
+---
+
+## ⚙️ Começando o Desenvolvimento
+
+A inicialização do seu novo projeto em cima do BaseAdmin pode ser feita através de scripts automatizados:
+
+### 1. Preparando o Ambiente
+Para rodar este template, garanta que você tenha o Python 3.10+ instalado e, em seguida:
 
 ```bash
-python -m django startproject --template "C:\projetos\digitalizador_base\boilerplate_django_template" nome_do_projeto
+git clone https://github.com/rogeriokostha/baseadmin.git seu_projeto
+cd seu_projeto
 ```
 
----
-
-### **Passo 2 — Renomear a pasta principal**
-
-Após a criação, renomeie a pasta:
-```
-{{ nome_do_projeto }} → nome_do_projeto
-```
-
-Isso é essencial para o Django reconhecer o módulo principal (`settings`, `urls`, etc).
-
----
-
-### **Passo 3 — Instalar dependências e configurar automaticamente**
-
-O boilerplate já inclui o script `setup.sh`, que automatiza toda a configuração inicial:
-
+### 2. Configurações de Ambiente (ENV)
+Crie e preencha as suas chaves de ambiente a partir do exemplo:
 ```bash
-bash setup.sh
+cp .env.example .env
 ```
 
-Esse comando faz:
-- Criação do ambiente virtual (`.venv`)
-- Instalação das dependências (`requirements.txt`)
-- Aplicação das migrações (`python manage.py migrate`)
-- Importação das fixtures (`countries`, `states`, `cities`)
-- Criação opcional do superusuário
-
-> 💡 Se o terminal perguntar “Deseja criar um superusuário agora?”, responda `s` e informe o e-mail e senha.
-
----
-
-### **Passo 4 — Rodar o servidor**
-
-Depois que o setup terminar, rode:
-
+### 3. Setup Rápido com Docker
+Recomendamos rodar pelo Docker para maior consistência:
 ```bash
-python manage.py runserver
+docker-compose up --build -d
 ```
 
-Acesse:
-👉 [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
-
-Faça login com o superusuário criado.
+*(Alternativamente, utilize o script `setup.sh` contido na pasta script / raiz para setups manuais otimizados em Linux).*
 
 ---
 
-## 🧩 Base geográfica inclusa (Locations)
+## 🤝 Como Contribuir
 
-O boilerplate traz todos os dados do Brasil prontos:
+Pull requests são sempre bem-vindos! Para grandes mudanças, por favor, abra primeiro uma issue para discutirmos o que você gostaria de mudar. 
 
-- País: Brasil  
-- 27 Estados (26 + DF)  
-- 5.570 Cidades (dados oficiais do IBGE)
-
-Os arquivos estão em:
-```
-locations/fixtures/
-├── countries.json
-├── states.json
-└── cities.json
-```
-
-Caso queira importar manualmente:
-
-```bash
-python manage.py loaddata locations/fixtures/countries.json
-python manage.py loaddata locations/fixtures/states.json
-python manage.py loaddata locations/fixtures/cities.json
-```
-
----
-
-## 🧰 Recursos inclusos
-
-- 🎨 **Jazzmin Admin** totalmente configurado  
-- 📊 Dashboard com gráficos de usuários e cidades  
-- 🗺️ Base completa de localização (país, estados e cidades)  
-- ⚙️ Módulo de configurações do site (`configurations`)  
-- 👤 Sistema de autenticação com e-mail  
-- 🧾 API REST documentada (Swagger e Redoc via DRF Spectacular)  
-- 🧠 Estrutura pronta para novos apps e integrações  
-
----
-
-## ⚙️ Requisitos
-
-- Python **3.12+**
-- Django **5.2+**
-- Sistema operacional: Windows, Linux ou macOS
-
----
-
-## 💡 Dica para desenvolvedores
-
-Se quiser refazer o setup manualmente, siga:
-```bash
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py loaddata locations/fixtures/*.json
-python manage.py runserver
-```
+## 🧠 Autor
+**Rogerio Costa | Digitalizador de Ideias**
+*   **LinkedIn:** [rogeriokostha](https://www.linkedin.com/in/rogeriokostha/)
+*   **Site:** [Digitalizador de Ideias](http://www.digitalizadordeideias.com.br)
